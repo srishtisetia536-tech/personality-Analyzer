@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>  
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindPrint — Personality Analyzer</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+ 
+  <!-- ═══════════════════════ LANDING PAGE ═══════════════════════ -->
+  <section id="page-home" class="page active">
+    <div class="home-bg">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+    </div>
+    <div class="home-content">
+      <div class="badge">✦ Smart Analysis · Free · Instant</div>
+      <h1 class="hero-title">Discover Your<br /><span class="gradient-text">True Personality</span></h1>
+      <p class="hero-sub">15 thoughtfully crafted questions. Our smart analysis engine gives you a deep, accurate personality profile in under 3 minutes.</p>
+      <div class="trait-pills">
+        <span class="pill">🌟 Openness</span>
+        <span class="pill">⚡ Conscientiousness</span>
+        <span class="pill">🌊 Extraversion</span>
+        <span class="pill">💛 Agreeableness</span>
+        <span class="pill">🎭 Neuroticism</span>
+      </div>
+      <button class="btn-primary" onclick="startQuiz()">Start My Analysis →</button>
+      <!-- <p class="home-note">No signup · No data stored · 100% private</p> -->
+    </div>
+    <div class="home-card-preview">
+      <div class="preview-card">
+        <div class="preview-icon">🧠</div>
+        <div class="preview-bar-group">
+          <div class="preview-bar" style="--w:82%; --c:#6C63FF"></div>
+          <div class="preview-bar" style="--w:65%; --c:#FF6B6B"></div>
+          <div class="preview-bar" style="--w:91%; --c:#FFA94D"></div>
+          <div class="preview-bar" style="--w:54%; --c:#51CF66"></div>
+          <div class="preview-bar" style="--w:73%; --c:#339AF0"></div>
+        </div>
+        <p class="preview-label">Your profile awaits</p>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- ═══════════════════════ QUIZ PAGE ═══════════════════════════ -->
+  <section id="page-quiz" class="page">
+    <div class="quiz-header">
+      <button class="back-btn" onclick="goHome()">← Back</button>
+      <div class="quiz-meta">
+        <span id="q-counter">Question 1 of 15</span>
+        <span id="q-trait-tag" class="trait-tag">Openness</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        <span class="progress-pct" id="progress-pct">0%</span>
+      </div>
+    </div>
+ 
+    <div class="quiz-body">
+      <div class="question-card" id="question-card">
+        <div class="q-number" id="q-num">01</div>
+        <p class="q-text" id="q-text">Loading question...</p>
+        <div class="options-grid" id="options-grid"></div>
+      </div>
+      <div class="quiz-nav">
+        <button class="btn-secondary" id="btn-prev" onclick="prevQuestion()" disabled>← Prev</button>
+        <button class="btn-primary" id="btn-next" onclick="nextQuestion()">Next →</button>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- ═══════════════════════ LOADING PAGE ════════════════════════ -->
+  <section id="page-loading" class="page">
+    <div class="loading-wrap">
+      <div class="dna-spinner">
+        <div class="dna-dot d1"></div>
+        <div class="dna-dot d2"></div>
+        <div class="dna-dot d3"></div>
+        <div class="dna-dot d4"></div>
+        <div class="dna-dot d5"></div>
+        <div class="dna-dot d6"></div>
+      </div>
+      <h2 class="loading-title">Analyzing Your Personality…</h2>
+      <div class="loading-steps">
+        <div class="load-step active" id="ls1">🔍 Processing your answers</div>
+        <div class="load-step" id="ls2">🧬 Mapping trait dimensions</div>
+        <div class="load-step" id="ls3">✨ Building your profile</div>
+        <div class="load-step" id="ls4">📊 Generating insights</div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- ═══════════════════════ RESULT PAGE ═════════════════════════ -->
+  <section id="page-result" class="page">
+    <div class="result-wrap">
+ 
+      <div class="result-hero">
+        <div class="result-emoji" id="res-emoji">🌟</div>
+        <div class="result-badge" id="res-badge">Personality Type</div>
+        <h1 class="result-name" id="res-name">The Visionary</h1>
+        <p class="result-tagline" id="res-tagline">...</p>
+      </div>
+ 
+      <div class="section-card">
+        <h3 class="section-title">Your Big Five Traits</h3>
+        <div class="trait-bars" id="trait-bars"></div>
+      </div>
+ 
+      <div class="section-card insight-card">
+        <h3 class="section-title">💡 Deep Insight</h3>
+        <p class="insight-text" id="res-insight">...</p>
+        <div class="unique-tag" id="res-unique">✨ ...</div>
+      </div>
+ 
+      <div class="three-grid">
+        <div class="mini-card green-card">
+          <h4>💪 Strengths</h4>
+          <ul id="res-strengths"></ul>
+        </div>
+        <div class="mini-card red-card">
+          <h4>🎯 Growth Areas</h4>
+          <ul id="res-weaknesses"></ul>
+        </div>
+        <div class="mini-card blue-card">
+          <h4>🚀 Career Paths</h4>
+          <ul id="res-careers"></ul>
+        </div>
+      </div>
+ 
+      <div class="section-card advice-card">
+        <h3 class="section-title">🌱 Growth Advice</h3>
+        <p class="advice-text" id="res-advice">...</p>
+      </div>
+ 
+      <div class="section-card">
+        <h3 class="section-title">🤝 Compatible With</h3>
+        <div class="compat-wrap" id="res-compat"></div>
+      </div>
+ 
+      <div class="result-actions">
+        <button class="btn-outline" onclick="retake()">Retake Quiz</button>
+        <button class="btn-primary" onclick="goHome()">← Back to Home</button>
+      </div>
+      <p class="disclaimer">⚠️ For entertainment and self-reflection purposes only.</p>
+    </div>
+  </section>
+ 
+  <script src="script.js"></script>
+</body>
+</html>
+ 
